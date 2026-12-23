@@ -1,89 +1,172 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
   <head>
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yummy</title>
+    <title>Yummy — Culinary Discovery</title>
     <link rel="icon" href="img/logo (1).png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/bootstrap.min.css" />
     <link rel="stylesheet" href="css/all.min.css" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
 
   <body>
+    <!-- Initial Fullscreen Loader -->
     <div
-      class="loading-screen position-fixed top-0 start-0 end-0 bottom-0 bg-black justify-content-center align-items-center"
+      class="loading-screen position-fixed top-0 start-0 end-0 bottom-0 justify-content-center align-items-center"
     >
-      <i class="fa fa-spinner fa-spin fa-5x"></i>
+      <div class="loader-badge">
+        <i class="fa fa-spinner fa-spin fa-3x text-amber"></i>
+        <span>Preparing Kitchen...</span>
+      </div>
     </div>
 
+    <!-- Glassmorphic Side Navigation -->
     <div class="side-nav-menu min-vh-100 position-fixed d-flex top-0">
       <div
         class="nav-tab d-flex flex-column justify-content-between min-vh-100 p-4"
       >
-        <div class="links">
-          <ul class="list-unstyled overflow-hidden">
-            <li id="show" class="py-2 position-relative cursor-pointer">
-              Search
-            </li>
-            <li id="get" class="py-2 position-relative cursor-pointer">
-              Categories
-            </li>
-            <li id="getar" class="py-2 position-relative cursor-pointer">
-              Area
-            </li>
-            <li id="getin" class="py-2 position-relative cursor-pointer">
-              Ingredients
-            </li>
-            <li id="showco" class="py-2 position-relative cursor-pointer">
-              Contact Us
-            </li>
-          </ul>
+        <div>
+          <div class="brand-lockup mb-4 pb-3">
+            <img class="logo me-2" src="img/logo (1).png" alt="Yummy" />
+            <div>
+              <div class="brand-title">Yummy</div>
+              <div class="brand-sub">Culinary Studio</div>
+            </div>
+          </div>
+
+          <div class="links">
+            <ul class="list-unstyled overflow-hidden mb-0">
+              <li id="show" class="py-2 position-relative cursor-pointer">
+                <i class="fa-solid fa-magnifying-glass me-2 text-amber"></i>
+                Search
+              </li>
+              <li id="get" class="py-2 position-relative cursor-pointer">
+                <i class="fa-solid fa-layer-group me-2 text-amber"></i>
+                Categories
+              </li>
+              <li id="getar" class="py-2 position-relative cursor-pointer">
+                <i class="fa-solid fa-earth-americas me-2 text-amber"></i>
+                Area
+              </li>
+              <li id="getin" class="py-2 position-relative cursor-pointer">
+                <i class="fa-solid fa-utensils me-2 text-amber"></i>
+                Ingredients
+              </li>
+              <li id="showco" class="py-2 position-relative cursor-pointer">
+                <i class="fa-solid fa-envelope me-2 text-amber"></i>
+                Contact Us
+              </li>
+            </ul>
+          </div>
         </div>
+
         <div class="nav-footer">
-          <div class="icons">
+          <div class="icons d-flex gap-3 mb-3">
             <a
               href="https://www.facebook.com/profile.php?id=100022527661563&mibextid=9R9pXO"
               target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook"
             >
-              <i class="fa-brands fa-facebook"></i
-            ></a>
-            <i class="fa-brands fa-twitter"></i>
-            <i class="fa-solid fa-globe"></i>
+              <i class="fa-brands fa-facebook"></i>
+            </a>
+            <a href="#" aria-label="Twitter">
+              <i class="fa-brands fa-twitter"></i>
+            </a>
+            <a href="#" aria-label="Website">
+              <i class="fa-solid fa-globe"></i>
+            </a>
             <a
               href="https://www.linkedin.com/in/abdelwhab-mohamed-6454a6212?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
               target="_blank"
-              ><i class="fa-brands fa-linkedin"></i
-            ></a>
+              rel="noreferrer"
+              aria-label="LinkedIn"
+            >
+              <i class="fa-brands fa-linkedin"></i>
+            </a>
           </div>
           <div class="footer">
-            <p>Copyright &copy; 2019 All Rights <br />Reserved.</p>
+            <p class="mb-0">Copyright &copy; 2024 Yummy<br />All Rights Reserved.</p>
           </div>
         </div>
       </div>
+
       <div
-        class="nav-header d-flex flex-column justify-content-between py-4 text-center px-2 bg-white text-black"
+        class="nav-header d-flex flex-column justify-content-between py-4 text-center px-2"
       >
-        <img class="logo" src="img/logo (1).png" alt="" srcset="" />
-        <i class="fa-solid open-close-icon fa-align-justify fa-2x"></i>
-        <div>
-          <i class="fa-solid fa-globe d-block"></i>
-          <i class="fa-solid fa-share-nodes"></i>
+        <img
+          class="logo mx-auto"
+          src="img/logo (1).png"
+          alt="Yummy Logo"
+          onclick="searchByName('')"
+        />
+        <button
+          type="button"
+          class="sidebar-toggle-btn mx-auto"
+          aria-label="Toggle Menu"
+        >
+          <i class="fa-solid open-close-icon fa-align-justify fa-lg"></i>
+        </button>
+        <div class="d-flex flex-column gap-3 align-items-center rail-icons">
+          <i class="fa-solid fa-globe" onclick="getArea()" title="World Cuisines"></i>
+          <i class="fa-solid fa-magnifying-glass" onclick="showSearchInputs()" title="Search"></i>
         </div>
       </div>
     </div>
 
-    <div class="container w-75" id="searchContainer"></div>
+    <!-- Ambient Warm Culinary Glow -->
+    <div class="ambient-glow" aria-hidden="true"></div>
 
-    <div class="min-vh-100 position-relative">
+    <!-- Top Editorial Hero Strip -->
+    <header class="yummy-hero">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <span class="hero-eyebrow">
+              <i class="fa-solid fa-sparkles me-1"></i> Global Recipe Explorer
+            </span>
+            <h1 class="hero-title">
+              Discover <span>Signature</span> Dishes &amp; Flavors
+            </h1>
+            <p class="hero-subtitle mb-0">
+              Browse curated recipes by category, cuisine, or key ingredients — complete with step-by-step instructions.
+            </p>
+          </div>
+          <div class="hero-actions d-flex flex-wrap gap-2">
+            <button type="button" class="btn-gold" onclick="searchByName('')">
+              <i class="fa-solid fa-fire-flame-curved me-1"></i> Featured
+            </button>
+            <button type="button" class="btn-glass" onclick="getCategories()">
+              <i class="fa-solid fa-layer-group me-1"></i> Categories
+            </button>
+            <button type="button" class="btn-glass" onclick="showSearchInputs()">
+              <i class="fa-solid fa-magnifying-glass me-1"></i> Search
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container" id="searchContainer"></div>
+
+    <main class="min-vh-100 position-relative">
       <div
         class="inner-loading-screen top-0 start-0 end-0 bottom-0 justify-content-center align-items-center"
       >
-        <i class="fa fa-spinner fa-spin fa-5x"></i>
+        <i class="fa fa-spinner fa-spin fa-4x text-amber"></i>
       </div>
 
-      <div class="container">
-        <div class="row py-5 g-4" id="rowData"></div>
+      <div class="container pb-5">
+        <div class="row py-4 g-4" id="rowData"></div>
       </div>
-    </div>
+    </main>
 
     <script src="js/jquery-3.7.1.min.js"></script>
     <script src="js/bootstrap.bundle.min.js"></script>
